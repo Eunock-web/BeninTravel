@@ -100,3 +100,16 @@
         gap: 8px;
     }
 }
+
+/* --- Suite --- */
+.suite > li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-bordure);
+}
+.suite .numero {
+    background: var(--color-lagune-claire);
+    color: var(--color-lagune);
+}

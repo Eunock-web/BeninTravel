@@ -49,6 +49,7 @@
     border-radius: 4px;
     background: #fff;
     color: var(--color-encre-douce);
+    font-family: var(--font-texte);
     font-size: 14px;
     font-weight: 500;
     line-height: 24px;

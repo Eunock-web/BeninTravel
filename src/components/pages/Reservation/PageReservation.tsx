@@ -10,6 +10,7 @@ import type { Etape } from "./Etapes";
 import Recapitulatif from "./Recapitulatif";
 import Voyageurs from "./Voyageurs";
 import Paiement from "./Paiement";
+import Confirmation from "./Confirmation";
 
 function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixReservation }) {
     const [etape, setEtape] = useState<Etape>(1);
@@ -48,6 +49,9 @@ function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixRe
                             onRevenir={() => aller(1)}
                             onPaye={confirmer}
                         />
+                    )}
+                    {etape === 3 && (
+                        <Confirmation sejour={sejour} depart={choix.depart} coordonnees={coordonnees} />
                     )}
                     <Recapitulatif sejour={sejour} choix={choix} modifiable={etape < 3} />
                 </div>
