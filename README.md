@@ -1,24 +1,29 @@
 # BeninTravel
 
-A travel-booking front end for trips across Benin: browse 20 curated offers, filter them, read the details and book a stay through a short reservation flow.
+A travel guide to Benin, for the diaspora coming back and for visitors discovering the country: where to go, when to leave, how to prepare, and small-group stays led by local guides. The site itself is in French.
 
-**Live demo:** https://benin-travel-tau.vercel.app
+**Live site:** https://benin-travel-tau.vercel.app
+
+> Bookings and the contact form are not open yet: there is no backend, so nothing is saved, charged or sent. The site says so, and both final buttons are disabled.
 
 ## Features
 
-- **Search and filters** — keyword (offer name or destination), budget range in FCFA, trip type, minimum rating, minimum group size and earliest departure date.
-- **Offer pages** — gallery, description, inclusions and the average rating with its review count.
-- **Reservation form** — departure and return dates (no past dates, return after departure) and number of travelers (capped to the offer's group size), with a live price.
-- **Cart and confirmation** — a cart summary with taxes and fees (5 %), and a confirmation page with a generated booking number.
-- **Responsive** layout built mobile first.
+- **Home**: featured destinations, an interactive map of the regions, stays by interest, and a calendar of seasons and festivals.
+- **Destinations**: history, key facts, places to see, and advice for visiting with respect (Ouidah for now).
+- **Stays**: filters by region, interest, budget, duration, departure month and group size; sorting by price, duration or rating.
+- **Stay page**: day-by-day programme, what is included, map, FAQ, and a total that updates with the number of travellers, in FCFA and euros (Koutammakou for now).
+- **Booking**: a three-step flow (travellers, review and payment, confirmation) with form validation.
+- **Trip preparation**: visa, health, safety, budget, transport and calendar.
+- **About**: how guides are chosen, the team, and a contact form.
+- **Responsive**, from 320 px phones to large screens.
 
 ## Tech stack
 
 React 19 · TypeScript · Vite 7 · Tailwind CSS 4 · React Router 7 · lucide-react
 
-State is handled with React Context (`VoyageContext`) and a custom hook (`useVoyageFilters`). Offers are served from a local data file, so there is no backend: reservations live in memory and are lost on refresh.
-
 ## Getting started
+
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install
@@ -28,25 +33,47 @@ npm run lint     # ESLint
 npm run preview  # preview the production build
 ```
 
+## Routes
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/destinations/:id` | Destination, e.g. `/destinations/ouidah` |
+| `/sejours` | Stays; `?envie=memoire` opens the list already filtered |
+| `/sejours/:id` | Stay page, e.g. `/sejours/koutammakou` |
+| `/reservation/:id` | Booking |
+| `/preparer` | Trip preparation |
+| `/a-propos` | About and contact |
+
+`vercel.json` sends every path to `index.html`, so these addresses can be opened directly.
+
 ## Project structure
 
 ```
 src/
-├── VoyagesData.js          # the 20 offers
-├── constants.ts            # shared constants (tax rate)
-├── context/                # VoyageContext: offers, filters, reservation, cart
-├── hooks/                  # useVoyageFilters
-├── routes.tsx              # /, /deals, /about, /shop, /confirm
-└── components/
-    ├── Utils/              # Button, Card, NavBar, SafeImage
-    └── pages/              # Home, Details, Shop, About, ConfirmCommande
+├── routes.tsx       # paths and their pages
+├── components/
+│   ├── Commun/      # shared components: header, footer, cards, map, form fields
+│   └── pages/       # one folder per page, one file per section
+├── data/            # site content: stays, destinations, regions, seasons...
+├── hooks/           # catalogue filters, form errors
+├── styles/          # theme (colours, fonts) and one stylesheet per page or block
+├── utils/           # prices, dates, validation, booking links
+└── VoyagesData.js   # the 20 offers of the previous version, no longer displayed
 ```
 
-## Known limitations
+## Editing the content
 
-- Offer images are hot-linked from external sources; when one fails to load, a placeholder is shown instead of a broken image. Replacing them with files in `public/` would make the gallery reliable.
-- Customer reviews are not implemented yet; only the aggregated rating is displayed.
-- No payment or persistence — this is a front-end project.
+- **Missing information** appears on the site as "À fournir" (to be provided). For stays, fill in the optional fields in `src/data/sejours.ts` and `src/data/fiches.ts`, and the label disappears.
+- **A stay gets its own page** and can be booked once its price, duration, rating, departure dates, group size and details (`fiche`) are all filled in.
+- **Opening bookings and contact**: connect a backend first, at the two `TODO` comments in `Paiement.tsx` and `Contact.tsx`, then set `RESERVATION_OUVERTE` and `CONTACT_OUVERT` to `true` in `src/data/ouverture.ts`.
+
+## Still to do
+
+- Backend for bookings, payment and contact messages.
+- Photos: every image is currently a labelled placeholder.
+- Content marked "À fournir", including visa and health information, and legal notices.
+- English version: the EN button is inactive.
 
 ## Author
 
