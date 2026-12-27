@@ -5,6 +5,7 @@ import Regions from "./Regions";
 import Envies from "./Envies";
 import QuandPartir from "./QuandPartir";
 import SejoursChoisis from "./SejoursChoisis";
+import PreparerVoyage from "./PreparerVoyage";
 
 function Accueil() {
     return (
@@ -15,6 +16,7 @@ function Accueil() {
             <Envies />
             <QuandPartir />
             <SejoursChoisis />
+            <PreparerVoyage />
         </MiseEnPage>
     );
 }
