@@ -131,3 +131,27 @@
         background: #fff;
     }
 }
+
+/* --- Programme --- */
+.programme > li {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    max-width: none;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-bordure);
+}
+.programme > li > b {
+    color: var(--color-laterite);
+    font-family: var(--font-titre);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+@media (max-width: 767px) {
+    .programme > li {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}

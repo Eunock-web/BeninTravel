@@ -8,6 +8,7 @@ import Presentation from "./Presentation";
 import Resume from "./Resume";
 import Reserver from "./Reserver";
 import BarreReservation from "./BarreReservation";
+import Programme from "./Programme";
 
 function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
     const [parametres] = useSearchParams();
@@ -33,6 +34,9 @@ function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
                         onDepart={(depart) => setChoix({ ...choix, depart })}
                         onVoyageurs={(voyageurs) => setChoix({ ...choix, voyageurs })}
                     />
+                    <div>
+                        <Programme fiche={fiche} />
+                    </div>
                 </div>
             </div>
         </MiseEnPage>
