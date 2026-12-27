@@ -71,3 +71,31 @@
     .duo-inverse > :first-child { order: 0; }
     .duo + .duo { margin-top: 48px; }
 }
+
+/* --- Conseils --- */
+.conseils {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 24px 96px;
+}
+.conseils li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-bordure);
+}
+.conseils li:first-child { padding-top: 4px; }
+.conseils li svg {
+    margin-top: 3px;
+    color: var(--color-lagune);
+}
+.conseils b { font-weight: 600; }
+
+@media (max-width: 1180px) {
+    .conseils { column-gap: 40px; }
+}
+
+@media (max-width: 767px) {
+    .conseils { grid-template-columns: minmax(0, 1fr); }
+}
