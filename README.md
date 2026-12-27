@@ -32,8 +32,11 @@ npm install
 npm run dev      # development server
 npm run build    # type-check and production build
 npm run lint     # ESLint
+npm test         # automated tests
 npm run preview  # preview the production build
 ```
+
+GitHub runs the linter, the tests and the build on every push to `main` and on every pull request.
 
 ## Routes
 
@@ -46,8 +49,9 @@ npm run preview  # preview the production build
 | `/reservation/:id` | Booking |
 | `/preparer` | Trip preparation |
 | `/a-propos` | About and contact |
+| anything else | "Page introuvable" (404) |
 
-`vercel.json` sends every path to `index.html`, so these addresses can be opened directly.
+The build writes one HTML file per public page, with its own title, description and link preview, plus `sitemap.xml`, `robots.txt` and `404.html` (see `vite.pages.ts`). Titles and descriptions live in `src/data/pages.ts`.
 
 ## Project structure
 
@@ -60,6 +64,7 @@ src/
 ├── data/            # site content: stays, destinations, regions, seasons...
 ├── hooks/           # catalogue filters, form errors
 ├── styles/          # theme (colours, fonts) and one stylesheet per page or block
+├── tests/           # automated tests
 ├── utils/           # prices, dates, validation, booking links
 └── VoyagesData.js   # the 20 offers of the previous version, no longer displayed
 ```
@@ -68,6 +73,7 @@ src/
 
 - **Missing information** appears on the site as "À fournir" (to be provided). For stays, fill in the optional fields in `src/data/sejours.ts` and `src/data/fiches.ts`, and the label disappears.
 - **A stay gets its own page** and can be booked once its price, duration, rating, departure dates, group size and details (`fiche`) are all filled in.
+- **Changing the domain name**: update `URL_SITE` in `src/data/pages.ts`.
 - **Opening bookings and contact**: connect a backend first, at the two `TODO` comments in `Paiement.tsx` and `Contact.tsx`, then set `RESERVATION_OUVERTE` and `CONTACT_OUVERT` to `true` in `src/data/ouverture.ts`.
 
 ## Still to do
