@@ -4,6 +4,7 @@ import Visa from "./Visa";
 import Sante from "./Sante";
 import Securite from "./Securite";
 import Budget from "./Budget";
+import Transports from "./Transports";
 
 function PagePreparer() {
     return (
@@ -22,6 +23,7 @@ function PagePreparer() {
                         <Sante />
                         <Securite />
                         <Budget />
+                        <Transports />
                     </div>
                 </div>
             </div>
