@@ -43,6 +43,22 @@ export const sejours: Sejour[] = [
         envies: ["memoire", "artisanat"],
         photo: "atelier de tentures, Abomey",
     },
+    {
+        id: "ouidah-abomey",
+        titre: "Séjour à Ouidah et Abomey",
+        lieux: "Ouidah et Abomey",
+        regions: ["sud", "centre"],
+        envies: ["memoire", "artisanat"],
+        photo: "palais royaux d’Abomey",
+    },
+    {
+        id: "cote",
+        titre: "Séjour sur la côte",
+        lieux: "Ouidah et Grand-Popo",
+        regions: ["sud"],
+        envies: ["detente", "cuisine"],
+        photo: "plage de Grand-Popo, matin",
+    },
 ];
 
 export const trouverSejours = (ids: string[]) =>
