@@ -3,7 +3,7 @@ import type { RouteObject } from "react-router-dom";
 import Accueil from "./components/pages/Accueil/Accueil";
 import PageDestination from "./components/pages/Destination/PageDestination";
 import PageSejours from "./components/pages/Sejours/PageSejours";
-import Deals from "./components/pages/Details/Deals";
+import PageFicheSejour from "./components/pages/FicheSejour/PageFicheSejour";
 import Shop from "./components/pages/Shop/Shop";
 import ConfirmCommande from "./components/pages/ConfirmCommande";
 import About from "./components/pages/About/About";
@@ -24,12 +24,12 @@ const AppRoutes : RouteObject[] =[
         path : '/sejours',
         element : <PageSejours />
     },
-    
-    {
-        path : '/deals/:id?',
-        element : <Deals />
-    },
 
+    {
+        path : '/sejours/:id',
+        element : <PageFicheSejour />
+    },
+    
     {
         path : '/about',
         element : <About />

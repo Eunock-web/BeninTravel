@@ -2,14 +2,15 @@ import { Link } from "react-router-dom";
 import { Clock, MapPin, Star } from "lucide-react";
 import AFournir from "./AFournir";
 import Photo from "./Photo";
+import { estDetaille } from "../../data/sejours";
 import type { Sejour } from "../../data/sejours";
 import { formatEuros, formatFCFA } from "../../utils/prix";
 
 function CarteSejour({ sejour }: { sejour: Sejour }) {
-    const { titre, lieux, photo, prix, jours, note } = sejour;
+    const { id, titre, lieux, photo, prix, jours, note } = sejour;
 
     return (
-        <Link to="/sejours" className="carte carte-sejour">
+        <Link to={estDetaille(sejour) ? `/sejours/${id}` : "/sejours"} className="carte carte-sejour">
             <div className="carte-photo">
                 <Photo legende={photo} />
             </div>
