@@ -1,0 +1,121 @@
+.entete {
+    border-bottom: 1px solid var(--color-bordure);
+    background: #fff;
+}
+.entete .conteneur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 80px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-family: var(--font-titre);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+.nav-principale {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+.nav-principale a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-encre);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.nav-principale a:hover,
+.nav-principale a[aria-current] {
+    color: var(--color-lagune);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+.entete-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.langues { display: flex; }
+.langues button {
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--color-encre-douce);
+    font-size: 16px;
+    cursor: pointer;
+}
+.langues button[aria-pressed="true"] {
+    color: var(--color-encre);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+.langues button[aria-disabled="true"] { cursor: not-allowed; }
+
+.burger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-bordure);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.menu-mobile {
+    display: none;
+    padding: 8px 0 24px;
+    border-bottom: 1px solid var(--color-bordure);
+}
+.menu-mobile a:not(.btn) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    border-bottom: 1px solid var(--color-bordure);
+    color: var(--color-encre);
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+@media (max-width: 1180px) {
+    .nav-principale,
+    .entete-actions .btn { display: none; }
+    .burger { display: flex; }
+    .menu-mobile { display: block; }
+}
+
+@media (max-width: 767px) {
+    .entete .conteneur {
+        gap: 8px;
+        min-height: 64px;
+    }
+    .entete-actions { gap: 4px; }
+}
+
+@media (max-width: 350px) {
+    .logo {
+        gap: 6px;
+        font-size: 18px;
+    }
+    .logo svg { width: 28px; }
+    .burger { width: 44px; }
+}
