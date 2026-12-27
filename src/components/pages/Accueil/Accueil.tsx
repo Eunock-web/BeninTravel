@@ -3,6 +3,7 @@ import Hero from "./Hero";
 import Destinations from "./Destinations";
 import Regions from "./Regions";
 import Envies from "./Envies";
+import QuandPartir from "./QuandPartir";
 
 function Accueil() {
     return (
@@ -11,6 +12,7 @@ function Accueil() {
             <Destinations />
             <Regions />
             <Envies />
+            <QuandPartir />
         </MiseEnPage>
     );
 }

@@ -193,3 +193,49 @@
         height: 72px;
     }
 }
+
+/* --- Quand partir --- */
+.frise {
+    display: grid;
+    grid-template-columns: 72px repeat(12, minmax(0, 1fr));
+    gap: 4px;
+}
+.frise-mois {
+    padding-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.frise-zone {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+}
+.frise .saison {
+    min-height: 56px;
+    padding: 0 12px;
+}
+.frise-fete {
+    padding-top: 20px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+.frise-fete b {
+    display: block;
+    font-weight: 600;
+}
+.frise-fete::before {
+    content: "";
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 0 0 12px 3px;
+    background: var(--color-laterite);
+    transform: rotate(45deg);
+}
+.frise-mobile { display: none; }
+
+@media (max-width: 1180px) {
+    .frise { display: none; }
+    .frise-mobile { display: block; }
+}

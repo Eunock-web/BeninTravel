@@ -1,0 +1,25 @@
+/* Pastille d'une saison, commune à la frise et au calendrier */
+.saison {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.saison-sec { background: var(--color-mais); color: var(--color-encre); }
+.saison-pluies { background: var(--color-lagune); color: #fff; }
+
+/* Calendrier mois par mois */
+.calendrier .saison {
+    justify-content: center;
+    min-height: 32px;
+}
+.calendrier .ligne-icone .saison { padding: 0 6px; }
+.calendrier-ligne {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+}
