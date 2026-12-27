@@ -155,3 +155,21 @@
         gap: 8px;
     }
 }
+
+/* --- Compris --- */
+.compris {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+.compris li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    padding: 6px 0;
+}
+.compris li svg { margin-top: 4px; }
+
+@media (max-width: 767px) {
+    .compris { grid-template-columns: 1fr; }
+}
