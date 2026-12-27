@@ -68,3 +68,18 @@
 @media (prefers-reduced-motion: reduce) {
     .carte:hover .photo { transform: none; }
 }
+
+/* --- Séjours --- */
+.carte-sejour .photo { aspect-ratio: 3 / 2; }
+.carte-prix {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 16px;
+    line-height: 1.35;
+}
+.carte-prix strong {
+    font-family: var(--font-titre);
+    font-size: 22px;
+    font-weight: 600;
+}
