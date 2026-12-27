@@ -1,0 +1,19 @@
+import { Navigate, useParams } from "react-router-dom";
+import MiseEnPage from "../../Commun/MiseEnPage";
+import { destinations } from "../../../data/destinations";
+import Presentation from "./Presentation";
+
+function PageDestination() {
+    const { id } = useParams();
+    const destination = destinations.find((d) => d.id === id);
+
+    if (!destination) return <Navigate to="/#destinations" replace />;
+
+    return (
+        <MiseEnPage titre={destination.nom}>
+            <Presentation destination={destination} />
+        </MiseEnPage>
+    );
+}
+
+export default PageDestination;
