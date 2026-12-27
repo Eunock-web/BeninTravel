@@ -8,31 +8,31 @@ function Footer() {
                     
                     <div className="flex flex-col gap-1">
                         <h1 className="text-xl font-semibold">BeninTravel</h1>
-                        <p className="text-gray-400 text-sm">Votre porte d’entrée vers le cœur de l’Afrique de l’Ouest</p>
+                        <p className="text-gray-400 text-sm">Your gateway to the heart of West Africa</p>
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <h1 className="text-lg font-medium">Liens rapides</h1>
+                        <h1 className="text-lg font-medium">Quick Links</h1>
                         <ul className="flex flex-col gap-2">
-                            <li className="text-gray-400 text-sm hover:text-white cursor-pointer">Contact</li>
-                            <li className="text-gray-400 text-sm hover:text-white cursor-pointer">FAQ</li>
-                            <li className="text-gray-400 text-sm hover:text-white cursor-pointer">Conditions d’utilisation</li>
+                            <li className="text-gray-400 text-sm hover:text-gray-700 cursor-pointer">Contact</li>
+                            <li className="text-gray-400 text-sm hover:text-gray-700 cursor-pointer">FAQ</li>
+                            <li className="text-gray-400 text-sm hover:text-gray-700 cursor-pointer">Terms of Service</li>
                         </ul>
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <h1 className="text-lg font-medium">Suivez-nous</h1>
+                        <h1 className="text-lg font-medium">Connect</h1>
                         <ul className="flex flex-row gap-4"> 
-                            <li className="text-gray-400 text-sm hover:text-white cursor-pointer">FB</li>
-                            <li className="text-gray-400 text-sm hover:text-white cursor-pointer">IG</li>
-                            <li className="text-gray-400 text-sm hover:text-white cursor-pointer">TW</li>
+                            <li className="text-gray-400 text-sm hover:text-gray-700 cursor-pointer">FB</li>
+                            <li className="text-gray-400 text-sm hover:text-gray-700 cursor-pointer">IG</li>
+                            <li className="text-gray-400 text-sm hover:text-gray-700 cursor-pointer">TW</li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="pt-4">
                     <p className="text-center text-xs text-gray-500">
-                        &copy; {new Date().getFullYear()} BeninTravel. Tous droits réservés.
+                        &copy; {new Date().getFullYear()} BeninTravel. All rights reserved.
                     </p>
                 </div>
             </div>

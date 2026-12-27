@@ -1,56 +1,10 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import voyagesData from "../VoyagesData";
 import { useVoyageFilters } from "../hooks/useVoyageFilters";
-import { TAX_RATE } from "../constants";
 import type { VoyageWithMeta } from "../hooks/useVoyageFilters";
-
-type ReservationPayload = {
-    departDate: string;
-    returnDate: string;
-    travelers: number;
-    voyage?: VoyageWithMeta | null;
-};
-
-type CartItem = {
-    id: number;
-    title: string;
-    unitPrice: number;
-    travelers: number;
-    departDate?: string;
-    returnDate?: string;
-    image?: string;
-};
-
-type ReservationState = ReservationPayload & {
-    confirmed: boolean;
-    bookingNumber: string;
-    subTotal: number;
-    taxes: number;
-    total: number;
-    voyage: VoyageWithMeta | null;
-};
-
-type VoyageContextType = {
-    voyages: VoyageWithMeta[];
-    filteredVoyages: VoyageWithMeta[];
-    filters: ReturnType<typeof useVoyageFilters>["filters"];
-    priceBounds: ReturnType<typeof useVoyageFilters>["priceBounds"];
-    availableTypes: ReturnType<typeof useVoyageFilters>["availableTypes"];
-    toggleType: ReturnType<typeof useVoyageFilters>["toggleType"];
-    updateFilter: ReturnType<typeof useVoyageFilters>["updateFilter"];
-    resetFilters: ReturnType<typeof useVoyageFilters>["resetFilters"];
-    selectedVoyage: VoyageWithMeta | null;
-    selectVoyage: (id: number) => void;
-    reservation: ReservationState;
-    confirmReservation: (payload: ReservationPayload) => void;
-    removeFromCart: (id: number) => void;
-    cartItems: CartItem[];
-    isShopOpen: boolean;
-    closeShop: () => void;
-};
-
-const VoyageContext = createContext<VoyageContextType | undefined>(undefined);
+import { VoyageContext } from "./useVoyageContext";
+import type { CartItem, ReservationPayload, ReservationState, VoyageContextType } from "./useVoyageContext";
 
 const voyageTypes: Record<number, string> = {
     1: "Plage",
@@ -76,9 +30,10 @@ const voyageTypes: Record<number, string> = {
 };
 
 const normalizeVoyages = (): VoyageWithMeta[] => {
-    return voyagesData.map((voyage: VoyageWithMeta) => {
-        const rating = Number.parseFloat(voyage.Avis?.split("/")[0] || "0") || 0;
-        const reviewCount = Number.parseInt(/\((\d+)\)/.exec(voyage.Avis ?? "")?.[1] ?? "0", 10) || 0;
+    return voyagesData.map((voyage) => {
+        // Format attendu : "4.8/5 (120)"
+        const rating = Number.parseFloat(voyage.Avis) || 0;
+        const reviewCount = Number(voyage.Avis.match(/\((\d+)\)/)?.[1] ?? 0);
         const travelType = voyageTypes[voyage.IdVoyage] ?? "Autre";
         return { ...voyage, rating, reviewCount, travelType };
     });
@@ -101,10 +56,7 @@ export function VoyageProvider({ children }: { children: ReactNode }) {
         travelers: 1,
         voyage: selectedVoyage ?? null,
         confirmed: false,
-        bookingNumber: "",
-        subTotal: 0,
-        taxes: 0,
-        total: 0,
+        total: selectedVoyage?.Prix ?? 0,
     });
 
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -119,19 +71,14 @@ export function VoyageProvider({ children }: { children: ReactNode }) {
         if (!voyage) return;
 
         const travelers = payload.travelers || 1;
-        const subTotal = voyage.Prix * travelers;
-        const taxes = Math.round(subTotal * TAX_RATE);
-        const bookingNumber = `BN-${Math.floor(1_000_000 + Math.random() * 9_000_000)}`;
+        const total = voyage.Prix * travelers;
 
         setReservation({
             ...payload,
             voyage,
             travelers,
             confirmed: true,
-            bookingNumber,
-            subTotal,
-            taxes,
-            total: subTotal + taxes,
+            total,
         });
 
         setCartItems([
@@ -149,7 +96,7 @@ export function VoyageProvider({ children }: { children: ReactNode }) {
     };
 
     const removeFromCart = (id: number) => {
-        setCartItems((items) => items.filter((item) => item.id !== id));
+        setCartItems((prev) => prev.filter((item) => item.id !== id));
     };
 
     const value: VoyageContextType = {
@@ -165,19 +112,11 @@ export function VoyageProvider({ children }: { children: ReactNode }) {
         selectVoyage,
         reservation,
         confirmReservation,
-        removeFromCart,
         cartItems,
+        removeFromCart,
         isShopOpen,
         closeShop: () => setIsShopOpen(false),
     };
 
     return <VoyageContext.Provider value={value}>{children}</VoyageContext.Provider>;
-}
-
-export function useVoyageContext() {
-    const ctx = useContext(VoyageContext);
-    if (!ctx) {
-        throw new Error("useVoyageContext doit être utilisé dans VoyageProvider");
-    }
-    return ctx;
 }

@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 import Home from "./components/pages/Home/Home";
 import Deals from "./components/pages/Details/Deals";
@@ -13,7 +14,7 @@ const AppRoutes : RouteObject[] =[
     },
     
     {
-        path : '/deals',
+        path : '/deals/:id?',
         element : <Deals />
     },
 
@@ -32,6 +33,10 @@ const AppRoutes : RouteObject[] =[
         element : <ConfirmCommande />
     },
 
+    {
+        path : "*",
+        element : <Navigate to="/" replace />
+    },
 
 ] 
 

@@ -1,6 +1,4 @@
-import type { VoyageWithMeta } from "./hooks/useVoyageFilters";
+import type { RawVoyage } from "./hooks/useVoyageFilters";
 
-declare const voyagesData: VoyageWithMeta[];
+declare const voyagesData: RawVoyage[];
 export default voyagesData;
-
-

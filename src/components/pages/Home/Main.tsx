@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Star } from "lucide-react";
 import Card from "../../Utils/Card";
-import { useVoyageContext } from "../../../context/VoyageContext";
+import { useVoyageContext } from "../../../context/useVoyageContext";
 
 function Main() {
     const navigate = useNavigate();
@@ -18,7 +18,7 @@ function Main() {
 
     const handleSelect = (id: number) => {
         selectVoyage(id);
-        navigate("/deals");
+        navigate(`/deals/${id}`);
     };
 
     return (
@@ -27,7 +27,7 @@ function Main() {
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-semibold">Filtres</h1>
                     <button
-                        className="text-sm text-blue-700 underline"
+                        className="text-sm text-blue-700 underline hover:cursor-pointer"
                         onClick={resetFilters}
                     >
                         Réinitialiser
@@ -48,11 +48,12 @@ function Main() {
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <label className="text-lg font-bold">Budget (FCFA)</label>
+                        <h2 className="text-lg font-bold">Budget (FCFA)</h2>
                         <div className="flex flex-col gap-2">
                             <div className="flex gap-3">
                                 <input
                                     type="number"
+                                    aria-label="Budget minimum"
                                     min={priceBounds[0]}
                                     max={filters.price[1]}
                                     value={filters.price[0]}
@@ -66,6 +67,7 @@ function Main() {
                                 />
                                 <input
                                     type="number"
+                                    aria-label="Budget maximum"
                                     min={filters.price[0]}
                                     max={priceBounds[1]}
                                     value={filters.price[1]}
@@ -80,13 +82,14 @@ function Main() {
                             </div>
                             <input
                                 type="range"
+                                aria-label="Budget maximum"
                                 min={priceBounds[0]}
                                 max={priceBounds[1]}
                                 value={filters.price[1]}
                                 onChange={(e) =>
                                     updateFilter("price", [
                                         filters.price[0],
-                                        Number(e.target.value),
+                                        Math.max(Number(e.target.value), filters.price[0]),
                                     ])
                                 }
                                 className="w-full"
@@ -98,7 +101,7 @@ function Main() {
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <label className="text-lg font-bold">Type de voyage</label>
+                        <h2 className="text-lg font-bold">Type de voyage</h2>
                         <div className="flex flex-col gap-2">
                             {availableTypes.map((type) => (
                                 <label key={type} className="flex items-center gap-2">
@@ -114,9 +117,10 @@ function Main() {
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <label className="text-lg font-bold">Note minimale</label>
+                        <label htmlFor="filtre-note" className="text-lg font-bold">Note minimale</label>
                         <div className="flex items-center gap-3">
                             <input
+                                id="filtre-note"
                                 type="range"
                                 min={0}
                                 max={5}
@@ -145,21 +149,24 @@ function Main() {
                             type="number"
                             min={1}
                             value={filters.minTravelers}
-                            onChange={(e) => updateFilter("minTravelers", Math.max(1, Number(e.target.value) || 1))}
+                            onChange={(e) => updateFilter("minTravelers", Number(e.target.value))}
                             className="p-3 rounded-lg border border-gray-200"
                         />
                     </div>
                 </div>
             </section>
 
-            <section id="resultats" className="lg:col-span-3 scroll-mt-4">
+            <section id="offres" className="lg:col-span-3">
                 <div className="flex items-center justify-between mb-4">
                     <p className="text-sm text-gray-600">
                         {filteredVoyages.length} offre(s) correspondent à vos filtres
                     </p>
-                    {filteredVoyages.length === 0 && (
-                        <button className="text-sm text-blue-700 underline" onClick={resetFilters}>
-                            Réinitialiser les filtres
+                    {filteredVoyages.length > 0 && (
+                        <button
+                            className="text-sm text-blue-700 underline hover:cursor-pointer"
+                            onClick={() => handleSelect(filteredVoyages[0].IdVoyage)}
+                        >
+                            Prévisualiser la première offre
                         </button>
                     )}
                 </div>
@@ -170,7 +177,7 @@ function Main() {
                             voyageDescription={elts.Description}
                             voyagePrix={elts.Prix}
                             voyageNote={elts.rating}
-                            voyageAvis={elts.reviewCount}
+                            voyageNbAvis={elts.reviewCount}
                             voyageImage={elts.GaleriesDImages[0]}
                             key={elts.IdVoyage}
                             onSelect={() => handleSelect(elts.IdVoyage)}

@@ -1,5 +1,5 @@
-import  { Flower2, Heart, ShieldCheck,  } from "lucide-react"
-import Button from "../../Utils/Button"
+import { Link } from "react-router-dom"
+import { Flower2, Heart, ShieldCheck } from "lucide-react"
 import NavBar from "../../Utils/NavBar"
 import Footer from "../Home/Footer"
 
@@ -32,9 +32,9 @@ function About(){
 
             <NavBar />
 
-                <div className=" bg-[url(https://lh3.googleusercontent.com/aida-public/AB6AXuCONUNm68IgHvwYrCmYS5DFm3AmHDIJOludYMiCick7jd3_adtULJ7ARW-VHWDh_OCEDIR3N8EPwee1X_-3MOk0_35ufhpAayQLJFIf4C_NfTfjZWDYw-OYSKt1qaUY3LrDaiiGqIeLuyoDJ1Qg8c3AgvRLumhmX2RHnKg2x5VeXI_JM0P905derKk9RbMCxU5CrcfxAyUyrRjNRVwciiQUTJsJ284AsLExhE1grqM9gSYzZSsVtIpMLzITe2sDL780x9mo03qtz5dh)]  flex min-h-[480px] flex-col items-cente justify-center bg-cover bg-center bg-no-repeat p-4 mb-5" >
+                <div className=" bg-[url(https://lh3.googleusercontent.com/aida-public/AB6AXuCONUNm68IgHvwYrCmYS5DFm3AmHDIJOludYMiCick7jd3_adtULJ7ARW-VHWDh_OCEDIR3N8EPwee1X_-3MOk0_35ufhpAayQLJFIf4C_NfTfjZWDYw-OYSKt1qaUY3LrDaiiGqIeLuyoDJ1Qg8c3AgvRLumhmX2RHnKg2x5VeXI_JM0P905derKk9RbMCxU5CrcfxAyUyrRjNRVwciiQUTJsJ284AsLExhE1grqM9gSYzZSsVtIpMLzITe2sDL780x9mo03qtz5dh)]  flex min-h-[480px] flex-col items-center justify-center bg-cover bg-center bg-no-repeat p-4 mb-5" >
                     <h1 className=" font-bold text-3xl text-white text-center "> À propos de nous </h1>
-                    <p className=" text-white text-light text-center text-lg  "> Votre porte d'entrée pour découvrir les merveilles authentiques et inoubliables du Bénin. </p>
+                    <p className=" text-white font-light text-center text-lg  "> Votre porte d'entrée pour découvrir les merveilles authentiques et inoubliables du Bénin. </p>
                 </div>
 
             <div className=" flex flex-col justify-center items-center gap-10 mx-2.5 ">
@@ -42,7 +42,7 @@ function About(){
 
                 <div className=" flex flex-col justify-center items-center gap-3">
                     <h1 className=" text-sky-700 font-bold text-2xl "> Notre Mission </h1>
-                    <p className=" text-gray-500 text-base text-center "> Nous nous engageons à vous offrir une expérience de voyage authentique et inouliable au Benin. Notre mission est de simplifier la recherche et la reservation de voyages, tout en promouvant le riche patrimoine culturel et naturel du pays, en connectant les voyageurs curieux avec la véritable essence du Bénin.</p>
+                    <p className=" text-gray-500 text-base text-center "> Nous nous engageons à vous offir une expérience de voyage authentique et inoubliable au Bénin. Notre mission est de simplifier la recherche et la réservation de voyages, tout en promouvant le riche patrimoine culturel et naturel du pays, en connectant les voyageurs curieux avec la véritable essence du Bénin.</p>
                 </div>
 
                 <div className=" flex flex-col gap-3 justify-center items-center ">
@@ -85,7 +85,7 @@ function About(){
                             <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDQUyfzTF6Z8Mh-T_bvRe_v5DS742rAuXl1LUttuLJpn3yl_3OyxbFYZ-MbYdvFgoeZ2nN8g6d5pACmhpllhwESvXZx9yT8MoaHI5Vvb2lbXVX4oarcs46c7r8OBaOUwdSss1PcZsaFPKLunNF4PGkEzPU9UllEzQfgUsdW7BgxvX48ZYsWl0MI_k7F_ghVJXZv5cFf_t6DNUUQkWVp9MEMZ3ITiFdsuh2gy5Vl69-fvPpa6PNgNakQ9ZrTk44aLjQ-WLHmjuB4Phu" alt=""  className=" rounded-full w-30 h-30 "/>
                             <div className= " grid grid-cols-1  gap-1 ">
                                 <h1 className=" font-semibold text-lg text-center "> Kagami SENJOU </h1>
-                                <p className=" text-light  text-sky-700 text-center "> Vice President </p>
+                                <p className=" font-light  text-sky-700 text-center "> Vice President </p>
                             </div>
                         </div>
 
@@ -93,7 +93,7 @@ function About(){
                             <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuASd-tv4NSWYI3Kr35amQ7Vme8sD0Tymd7-D-nGZ0_6CcM_6l4vEQUHF5aake2TXYUHuaxrDPu3upOuk08PJT_5zVtWscrEZRngbytfPMJlvDtg_D4uziuPng-pNaEwBgpG_NPqf0Xij7k7sd2sXzaz6yGUj-ugi6Gjt1wjAPYuxjYmeCNK_xKNU_hZ5vlF14qC4IAtCPBhYhKSCYNF0mtdTpgqMBHujmyZYS7N24Oew4tZ1NcCzl4lBsJhlwwhr65j1KYS6MFq03ZI" alt=""  className=" rounded-full w-30 h-30 "/>
                             <div className= " grid grid-cols-1  gap-1 ">
                                 <h1 className=" font-semibold text-lg text-center "> Gojo SATORU </h1>
-                                <p className=" text-light  text-sky-700 text-center ">Securité </p>
+                                <p className=" font-light  text-sky-700 text-center "> Sécurité </p>
                             </div>
                         </div>
 
@@ -101,7 +101,7 @@ function About(){
                             <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLbEh4Dj4-hCVsyDsCMFsBPPgD6SY2heY-YX7cZHr3GB4YKP1v5wisOFfAZiCSP0E8Txahq2fmJWxFvfLKyWITRWRJUvu68zjkkh97eMZh-e5fwpagWwOpgeeBtjs2MnTyWdz-y3UqKmf0tieoMeEdBFY2O0uHcYirT231cygwsNuFnW8J9J0qOaDmUSv0FqGht_JJdrimRQS5MHtvgETVhZxjBj-am3ZbLGtrLjetuppqPpaEQtRSBdKuL9nD9KrS92kWayjr37PX" alt=""  className=" rounded-full w-30 h-30 "/>
                             <div className= " grid grid-cols-1  gap-1 ">
                                 <h1 className=" font-semibold text-lg text-center "> Light YAGAMI </h1>
-                                <p className=" text-light  text-sky-700 text-center "> Fondateur et CEO </p>
+                                <p className=" font-light  text-sky-700 text-center "> Fondateur et CEO </p>
                             </div>
                         </div>
                     </div>
@@ -110,14 +110,14 @@ function About(){
 
                 <div className=" flex flex-col gap-4 justify-center items-center border border-gray-100 p-2 bg-gray-100 rounded-xl  ">
                     <h1 className=" font-bold text-sky-800 text-2xl text-center "> Ce que nos voyageurs disent </h1>
-                    <p className=" text-center font-light  "> Un voyage inoubliable ! Benin Travel a parfaitement organisé notre séjour, nous permettant de découvrir la culture riche et les paysages magnifiques du Benin en toute sécurité. Je recommande vivement ! </p>
-                    <h2 className=" font-ligth ">  -Sophie L. </h2>
+                    <p className=" text-center font-light  "> Un voyage inoubliable ! Benin Travel a parfaitement organisé notre séjour, nous permettant de découvrir la culture riche et les paysages magnifiques du Bénin en toute sécurité. Je recommande vivement ! </p>
+                    <h2 className=" font-light ">  -Sophie L. </h2>
                 </div>
 
                 <div className=" flex flex-col gap-2 justify-center items-center mb-30">
                     <h1 className=" font-bold text-sky-700 text-2xl "> Prêt pour votre aventure? </h1>
-                    <p className=" font-light  text-base text-center "> Commencez à explorer les trésors du Benin dès audjourd'hui. </p>
-                    <Button className= " text-white bg-red-400 p-2 rounded-sm "> Découvrez nos offres </Button>
+                    <p className=" font-light  text-base text-center "> Commencez à explorer les trésors du Bénin dès aujourd'hui. </p>
+                    <Link to="/" className=" text-white bg-red-400 p-2 rounded-sm "> Découvrez nos offres </Link>
                 </div>
             </div>
 

@@ -16,14 +16,20 @@ export type VoyageWithMeta = {
     travelType: string;
 };
 
+/** Forme brute des données, avant calcul de la note et du type. */
+export type RawVoyage = Omit<VoyageWithMeta, "rating" | "reviewCount" | "travelType">;
+
 export type FiltersState = {
     search: string;
     price: [number, number];
     types: Set<string>;
     minRating: number;
     minTravelers: number;
-    departAfter: string;
 };
+
+/** Minuscules, sans accents ni espaces superflus : "Ganvie " trouve "Ganvié". */
+const normalizeText = (text: string) =>
+    text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
 
 export function useVoyageFilters(voyages: VoyageWithMeta[]) {
     const priceBounds = useMemo<[number, number]>(() => {
@@ -37,18 +43,18 @@ export function useVoyageFilters(voyages: VoyageWithMeta[]) {
         types: new Set<string>(),
         minRating: 0,
         minTravelers: 1,
-        departAfter: "",
     });
 
     const availableTypes = useMemo(() => Array.from(new Set(voyages.map((v) => v.travelType))), [voyages]);
 
     const filteredVoyages = useMemo(() => {
         const [minPrice, maxPrice] = filters.price;
+        const search = normalizeText(filters.search);
         return voyages.filter((voyage) => {
             const matchesSearch =
-                filters.search.trim().length === 0 ||
-                voyage.Nom.toLowerCase().includes(filters.search.toLowerCase()) ||
-                voyage.Destinations.toLowerCase().includes(filters.search.toLowerCase());
+                search.length === 0 ||
+                normalizeText(voyage.Nom).includes(search) ||
+                normalizeText(voyage.Destinations).includes(search);
 
             const matchesPrice = voyage.Prix >= minPrice && voyage.Prix <= maxPrice;
 
@@ -58,9 +64,7 @@ export function useVoyageFilters(voyages: VoyageWithMeta[]) {
 
             const matchesTravelers = voyage.NombresDeVoyageurs >= filters.minTravelers;
 
-            const matchesDate = !filters.departAfter || voyage.DateDeDepart >= filters.departAfter;
-
-            return matchesSearch && matchesPrice && matchesType && matchesRating && matchesTravelers && matchesDate;
+            return matchesSearch && matchesPrice && matchesType && matchesRating && matchesTravelers;
         });
     }, [filters, voyages]);
 
@@ -90,7 +94,6 @@ export function useVoyageFilters(voyages: VoyageWithMeta[]) {
             types: new Set<string>(),
             minRating: 0,
             minTravelers: 1,
-            departAfter: "",
         });
     };
 
@@ -104,9 +107,3 @@ export function useVoyageFilters(voyages: VoyageWithMeta[]) {
         priceBounds,
     };
 }
-
-
-
-
-
-
