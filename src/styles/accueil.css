@@ -81,3 +81,67 @@
     .carte-vedette .photo { aspect-ratio: 4 / 5; }
     .carte-vedette .carte-corps { padding: 20px; }
 }
+
+/* --- Régions --- */
+.regions {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 24px 96px;
+}
+.region-titre {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 4px;
+}
+.lieu {
+    display: grid;
+    grid-template-columns: 32px 168px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-bordure);
+    color: var(--color-encre);
+    font-size: 16px;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.lieu b { font-weight: 600; }
+.lieu:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.lieu-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--color-encre);
+    border-radius: 50%;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 1180px) {
+    .regions { gap: 24px 48px; }
+    .lieu {
+        grid-template-columns: 32px minmax(0, 1fr) 20px;
+        row-gap: 0;
+    }
+    .lieu-texte {
+        grid-row: 2;
+        grid-column: 2;
+        color: var(--color-encre-douce);
+    }
+}
+
+@media (max-width: 767px) {
+    .regions { grid-template-columns: minmax(0, 1fr); }
+    .regions-carte {
+        width: 100%;
+        max-width: 200px;
+        margin: 0 auto;
+    }
+    .region-titre { margin-top: 16px; }
+}

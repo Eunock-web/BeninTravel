@@ -1,0 +1,27 @@
+/* Boutons de choix et filtres actifs */
+.puces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.puce {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-contour);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--color-encre);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.puce:hover { border-color: var(--color-lagune); }
+.puce[aria-pressed="true"] {
+    border-color: var(--color-lagune);
+    background: var(--color-lagune-claire);
+    color: var(--color-lagune);
+    font-weight: 600;
+}
