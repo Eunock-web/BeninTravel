@@ -1,4 +1,4 @@
-import { Star } from "lucide-react"
+import Rating from "../../Utils/Rating"
 
 const Avis = [
     {
@@ -20,18 +20,12 @@ const Avis = [
     },
 ]
 
-function AvisCard(){
+function AvisCard({ rating, reviewCount }: { rating: number; reviewCount: number }){
     return (
         <div className=" border border-gray-200 rounded-xl p-3  ">
             <div className="flex flex-row gap-2 border-b border-gray-300 py-3 ">
-                <div className=" flex flex-row ">
-                    <Star size={ 20 } className=" text-amber-500" />
-                    <Star size={ 20 } className=" text-amber-500" />
-                    <Star size={ 20 } className=" text-amber-500 " />
-                    <Star size={ 20 } className=" text-amber-500" />
-                    <Star size={ 20 } className=" text-amber-500" />
-                </div>
-                <p> 4.2 sur 5 </p>
+                <Rating value={rating} />
+                <p> {rating} sur 5 ({reviewCount} avis) </p>
             </div>
 
             <div>

@@ -1,5 +1,5 @@
 import Shop from "./Shop";
-import { useVoyageContext } from "../../../context/VoyageContext";
+import { useVoyageContext } from "../../../context/useVoyageContext";
 
 function ShopModal() {
     const { isShopOpen, closeShop } = useVoyageContext();
@@ -13,6 +13,9 @@ function ShopModal() {
         >
             <div
                 className="bg-white rounded-xl shadow-2xl max-h-[90vh] overflow-y-auto w-full max-w-5xl relative"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mon panier"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button
@@ -28,7 +31,3 @@ function ShopModal() {
 }
 
 export default ShopModal;
-
-
-
-

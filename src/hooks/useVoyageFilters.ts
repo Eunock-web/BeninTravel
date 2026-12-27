@@ -12,8 +12,12 @@ export type VoyageWithMeta = {
     GaleriesDImages: string[];
     Inclusions?: string;
     rating: number;
+    reviewCount: number;
     travelType: string;
 };
+
+/** Forme brute des données, avant calcul de la note et du type. */
+export type RawVoyage = Omit<VoyageWithMeta, "rating" | "reviewCount" | "travelType">;
 
 export type FiltersState = {
     search: string;
@@ -22,6 +26,10 @@ export type FiltersState = {
     minRating: number;
     minTravelers: number;
 };
+
+/** Minuscules, sans accents ni espaces superflus : "Ganvie " trouve "Ganvié". */
+const normalizeText = (text: string) =>
+    text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
 
 export function useVoyageFilters(voyages: VoyageWithMeta[]) {
     const priceBounds = useMemo<[number, number]>(() => {
@@ -41,11 +49,12 @@ export function useVoyageFilters(voyages: VoyageWithMeta[]) {
 
     const filteredVoyages = useMemo(() => {
         const [minPrice, maxPrice] = filters.price;
+        const search = normalizeText(filters.search);
         return voyages.filter((voyage) => {
             const matchesSearch =
-                filters.search.trim().length === 0 ||
-                voyage.Nom.toLowerCase().includes(filters.search.toLowerCase()) ||
-                voyage.Destinations.toLowerCase().includes(filters.search.toLowerCase());
+                search.length === 0 ||
+                normalizeText(voyage.Nom).includes(search) ||
+                normalizeText(voyage.Destinations).includes(search);
 
             const matchesPrice = voyage.Prix >= minPrice && voyage.Prix <= maxPrice;
 
@@ -98,9 +107,3 @@ export function useVoyageFilters(voyages: VoyageWithMeta[]) {
         priceBounds,
     };
 }
-
-
-
-
-
-

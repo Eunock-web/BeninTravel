@@ -1,11 +1,12 @@
 import { Check } from "lucide-react";
-import Button from "../Utils/Button";
-import { useVoyageContext } from "../../context/VoyageContext";
+import { useVoyageContext } from "../../context/useVoyageContext";
 import ShopModal from "./Shop/ShopModal";
-import { Link } from "react-router-dom"
+import { Link, Navigate } from "react-router-dom"
 
 function ConfirmCommande(){
     const { reservation } = useVoyageContext();
+
+    if (!reservation.confirmed) return <Navigate to="/" replace />;
 
     return (
         <>
@@ -30,9 +31,7 @@ function ConfirmCommande(){
             </div>
 
             <div>
-                <Link to="/">
-                    <Button className=" bg-blue-500 text-white items-center w-full p-4 rounded-sm hover:cursor-pointer" > Retour à l’accueil </Button>                
-                </Link>
+                <Link to="/" className=" block bg-blue-500 text-white text-center w-full p-4 rounded-sm "> Retour à l’accueil </Link>
             </div>
         </div>
         <ShopModal />
