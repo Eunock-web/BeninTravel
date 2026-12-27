@@ -1,0 +1,17 @@
+/* Blocs de contenu partagés par plusieurs pages */
+
+/* --- Fil d'Ariane --- */
+.fil-ariane {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    color: var(--color-encre-douce);
+    font-size: 14px;
+}
+.fil-ariane a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-encre-douce);
+}
