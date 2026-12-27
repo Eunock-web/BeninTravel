@@ -10,6 +10,7 @@ import Reserver from "./Reserver";
 import BarreReservation from "./BarreReservation";
 import Programme from "./Programme";
 import Compris from "./Compris";
+import Localisation from "./Localisation";
 
 function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
     const [parametres] = useSearchParams();
@@ -38,6 +39,7 @@ function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
                     <div>
                         <Programme fiche={fiche} />
                         <Compris fiche={fiche} />
+                        <Localisation sejour={sejour} />
                     </div>
                 </div>
             </div>
