@@ -1,0 +1,70 @@
+/* Cartes cliquables : destinations et séjours */
+.grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-bordure);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--color-encre);
+    text-decoration: none;
+    transition: box-shadow 200ms;
+}
+.carte:hover { box-shadow: 0 4px 16px rgb(22 48 43 / 12%); }
+.carte:hover .photo { transform: scale(1.03); }
+
+.carte-photo {
+    flex: none;
+    overflow: hidden;
+}
+.carte .photo { aspect-ratio: 4 / 5; }
+
+.carte-corps {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+}
+.carte-region { line-height: 1.4; }
+.carte-corps p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1180px) {
+    .grille-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+    .grille-cartes {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .carte-compacte { flex-direction: row; }
+    .carte-compacte .carte-photo { width: 120px; }
+    .carte-compacte .photo {
+        min-height: 100%;
+        padding: 8px;
+    }
+    .carte-compacte .carte-corps {
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 350px) {
+    .carte-compacte .carte-photo { width: 104px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carte:hover .photo { transform: none; }
+}
