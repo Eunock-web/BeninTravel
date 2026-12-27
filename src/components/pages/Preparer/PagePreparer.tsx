@@ -1,5 +1,6 @@
 import MiseEnPage from "../../Commun/MiseEnPage";
 import Sommaire from "./Sommaire";
+import Visa from "./Visa";
 
 function PagePreparer() {
     return (
@@ -13,6 +14,9 @@ function PagePreparer() {
                 </div>
                 <div className="guide">
                     <Sommaire />
+                    <div>
+                        <Visa />
+                    </div>
                 </div>
             </div>
         </MiseEnPage>
