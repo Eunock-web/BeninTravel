@@ -47,3 +47,30 @@
         grid-column: 1 / -1;
     }
 }
+
+/* --- Résumé --- */
+.fiche {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 392px;
+    column-gap: 88px;
+    padding-bottom: 96px;
+}
+.fiche > div { grid-column: 1; }
+.fiche-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 56px;
+}
+
+@media (max-width: 1180px) {
+    .fiche {
+        grid-template-rows: none;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .fiche-bloc { padding-top: 48px; }
+}
