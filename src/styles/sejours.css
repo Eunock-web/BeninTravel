@@ -1,0 +1,100 @@
+/* --- Catalogue --- */
+.catalogue {
+    display: grid;
+    grid-template-columns: 256px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px 56px;
+}
+.catalogue .carte-corps { padding: 16px; }
+
+@media (max-width: 1180px) {
+    .catalogue { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- Filtres --- */
+.filtres {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.filtres legend {
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.filtres-tete,
+.filtres-pied { display: none; }
+
+@media (max-width: 1180px) {
+    .filtres { display: none; }
+    .filtres-ouverts {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        gap: 24px;
+        overflow: auto;
+        padding: 0 20px;
+        background: #fff;
+    }
+    .filtres-tete {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+        margin: 0 -20px;
+        padding: 0 20px;
+        border-bottom: 1px solid var(--color-bordure);
+        background: #fff;
+    }
+    .filtres-pied {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        gap: 8px;
+        margin: auto -20px 0;
+        padding: 12px 20px;
+        border-top: 1px solid var(--color-bordure);
+        background: #fff;
+    }
+    .filtres-pied .btn-plein { flex: 1; }
+}
+
+/* --- Barre de résultats --- */
+.catalogue-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.ouvrir-filtres { display: none; }
+.tri {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.tri > label {
+    font-size: 16px;
+    white-space: nowrap;
+}
+.tri .champ { width: 176px; }
+
+@media (max-width: 1180px) {
+    .ouvrir-filtres { display: inline-flex; }
+}
+
+@media (max-width: 767px) {
+    .catalogue-barre > div { width: 100%; }
+    .tri { flex: 1; }
+    .tri > label { display: none; }
+    .tri .champ {
+        flex: 1;
+        width: 100%;
+    }
+}
