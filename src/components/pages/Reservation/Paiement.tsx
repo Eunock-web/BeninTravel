@@ -3,6 +3,7 @@ import { LoaderCircle } from "lucide-react";
 import AFournir from "../../Commun/AFournir";
 import AvisSecurite from "../../Commun/AvisSecurite";
 import MessageErreur from "../../Commun/MessageErreur";
+import { RESERVATION_OUVERTE } from "../../../data/ouverture";
 import type { SejourDetaille } from "../../../data/sejours";
 import { calculerMontants, formatFCFA } from "../../../utils/prix";
 import type { Coordonnees } from "../../../utils/reservation";
@@ -73,7 +74,13 @@ function Paiement({ sejour, coordonnees, onRevenir, onPaye }: PaiementProps) {
             {sejour.regions.includes("nord") && <AvisSecurite action="payer" />}
 
             <div className="actions">
-                <button className="btn btn-plein" type="button" aria-busy={enCours} onClick={payer}>
+                <button
+                    className="btn btn-plein"
+                    type="button"
+                    aria-busy={enCours}
+                    disabled={!RESERVATION_OUVERTE}
+                    onClick={payer}
+                >
                     {enCours ? <><LoaderCircle size={20} className="animate-spin" />Paiement en cours</> : `Payer ${formatFCFA(total)}`}
                 </button>
                 <button className="btn btn-lien" type="button" onClick={onRevenir}>Revenir aux voyageurs</button>

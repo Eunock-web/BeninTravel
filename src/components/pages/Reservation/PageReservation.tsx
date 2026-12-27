@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
+import AvisFermeture from "../../Commun/AvisFermeture";
 import MiseEnPage from "../../Commun/MiseEnPage";
+import { RESERVATION_OUVERTE } from "../../../data/ouverture";
 import { trouverSejourDetaille } from "../../../data/sejours";
 import type { SejourDetaille } from "../../../data/sejours";
 import { lienFiche, lireChoix } from "../../../utils/reservation";
@@ -32,6 +34,11 @@ function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixRe
                 <div className="mb-12 flex flex-col gap-6">
                     {etape < 3 && <h1>Réserver votre séjour</h1>}
                     <Etapes actuelle={etape} />
+                    {!RESERVATION_OUVERTE && (
+                        <AvisFermeture titre="Les réservations ne sont pas encore ouvertes.">
+                            Vous pouvez découvrir les étapes, mais rien n’est enregistré ni débité.
+                        </AvisFermeture>
+                    )}
                 </div>
                 <div className="reservation">
                     {etape === 1 && (

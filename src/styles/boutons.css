@@ -32,3 +32,9 @@
 .btn-lien:hover { color: var(--color-encre); text-decoration-thickness: 2px; }
 
 .btn[aria-disabled="true"] { cursor: not-allowed; }
+.btn:disabled {
+    border-color: var(--color-bordure);
+    background: var(--color-bordure);
+    color: var(--color-encre-douce);
+    cursor: not-allowed;
+}

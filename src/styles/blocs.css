@@ -159,6 +159,20 @@
     margin-top: 2px;
     color: var(--color-laterite);
 }
+.avis-fermeture {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--color-lagune-claire);
+    font-size: 16px;
+    line-height: 1.5;
+}
+.avis-fermeture svg {
+    margin-top: 2px;
+    color: var(--color-lagune);
+}
 
 @media (max-width: 767px) {
     .encart { padding: 20px; }

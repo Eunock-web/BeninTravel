@@ -31,7 +31,7 @@ function MoyenPaiement() {
                         <ChampTexte
                             id="carte-numero"
                             titre="Numéro de carte"
-                            aide="Saisie désactivée dans la maquette."
+                            aide="Le paiement en ligne n’est pas encore ouvert."
                             placeholder="0000 0000 0000 0000"
                             readOnly
                         />

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import AFournir from "../../Commun/AFournir";
+import AvisFermeture from "../../Commun/AvisFermeture";
 import ChampTexte from "../../Commun/ChampTexte";
 import Forme from "../../Commun/Forme";
 import Liste from "../../Commun/Liste";
 import MessageErreur from "../../Commun/MessageErreur";
+import { CONTACT_OUVERT } from "../../../data/ouverture";
 import { useErreurs } from "../../../hooks/useErreurs";
 import type { Erreurs } from "../../../hooks/useErreurs";
 import { emailValide } from "../../../utils/validation";
@@ -63,6 +65,11 @@ function Contact() {
                         </div>
                     ) : (
                         <form className="formulaire gap-6" noValidate onSubmit={envoyer}>
+                            {!CONTACT_OUVERT && (
+                                <AvisFermeture titre="Ce formulaire n’est pas encore ouvert.">
+                                    Aucun message ne peut être envoyé pour le moment.
+                                </AvisFermeture>
+                            )}
                             <div className="champs-duo">
                                 <ChampTexte
                                     id="nom"
@@ -103,7 +110,9 @@ function Contact() {
                                 {erreurs.message && <MessageErreur id="message-aide" texte={erreurs.message} />}
                             </div>
                             <div className="actions">
-                                <button className="btn btn-plein" type="submit">Envoyer le message</button>
+                                <button className="btn btn-plein" type="submit" disabled={!CONTACT_OUVERT}>
+                                    Envoyer le message
+                                </button>
                             </div>
                         </form>
                     )}
