@@ -1,5 +1,7 @@
 # BeninTravel
 
+![BeninTravel: Benin, from the coast to the Atacora mountains](docs/apercu-github.png)
+
 A travel guide to Benin, for the diaspora coming back and for visitors discovering the country: where to go, when to leave, how to prepare, and small-group stays led by local guides. The site itself is in French.
 
 **Live site:** https://benin-travel-tau.vercel.app
