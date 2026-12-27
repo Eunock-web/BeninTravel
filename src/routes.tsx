@@ -1,6 +1,6 @@
 import { Navigate } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
-import Home from "./components/pages/Home/Home";
+import Accueil from "./components/pages/Accueil/Accueil";
 import Deals from "./components/pages/Details/Deals";
 import Shop from "./components/pages/Shop/Shop";
 import ConfirmCommande from "./components/pages/ConfirmCommande";
@@ -10,7 +10,7 @@ const AppRoutes : RouteObject[] =[
 
     {
         path : '/',
-        element : <Home />
+        element : <Accueil />
     },
     
     {

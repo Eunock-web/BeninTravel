@@ -1,0 +1,52 @@
+/* --- Hero --- */
+.hero {
+    position: relative;
+    height: 720px;
+}
+.hero .photo {
+    position: absolute;
+    inset: 0;
+    align-items: flex-start;
+    justify-content: flex-end;
+    height: 100%;
+    padding: 32px;
+}
+.hero img.photo { padding: 0; }
+.hero-decoupe {
+    --marge: max(32px, calc((100% - 1200px) / 2));
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: calc(var(--marge) + 760px);
+    max-width: 92%;
+    padding: 48px 88px 8px var(--marge);
+    background: #fff;
+    clip-path: polygon(0 0, calc(100% - 56px) 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 1180px) {
+    .hero { height: 640px; }
+}
+
+@media (max-width: 767px) {
+    .hero { height: auto; }
+    .hero .photo {
+        position: static;
+        align-items: center;
+        justify-content: center;
+        height: 300px;
+    }
+    .hero-decoupe {
+        position: relative;
+        width: auto;
+        max-width: none;
+        margin-top: -56px;
+        padding: 80px 20px 0;
+        clip-path: polygon(0 0, 72% 0, 80% 56px, 100% 56px, 100% 100%, 0 100%);
+    }
+    .hero-decoupe .btn { width: 100%; }
+}
