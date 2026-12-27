@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import MiseEnPage from "../../Commun/MiseEnPage";
 import { envies } from "../../../data/envies";
+import { pages } from "../../../data/pages";
 import Catalogue from "./Catalogue";
 
 function PageSejours() {
@@ -9,7 +10,7 @@ function PageSejours() {
     const envie = envies.find(({ id }) => id === parametres.get("envie"))?.id;
 
     return (
-        <MiseEnPage titre="Séjours">
+        <MiseEnPage page={pages.sejours}>
             <div className="conteneur pt-12 pb-24">
                 <div className="mb-12 flex flex-col gap-4">
                     <h1>Séjours</h1>

@@ -3,6 +3,7 @@ import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import AvisFermeture from "../../Commun/AvisFermeture";
 import MiseEnPage from "../../Commun/MiseEnPage";
 import { RESERVATION_OUVERTE } from "../../../data/ouverture";
+import { pages } from "../../../data/pages";
 import { trouverSejourDetaille } from "../../../data/sejours";
 import type { SejourDetaille } from "../../../data/sejours";
 import { lienFiche, lireChoix } from "../../../utils/reservation";
@@ -29,7 +30,7 @@ function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixRe
     const confirmer = useCallback(() => aller(3), [aller]);
 
     return (
-        <MiseEnPage titre={etape === 3 ? "Séjour réservé" : "Réserver votre séjour"}>
+        <MiseEnPage page={etape === 3 ? { titre: "Séjour réservé" } : pages.reservation}>
             <div className="conteneur pt-10 pb-24">
                 <div className="mb-12 flex flex-col gap-6">
                     {etape < 3 && <h1>Réserver votre séjour</h1>}

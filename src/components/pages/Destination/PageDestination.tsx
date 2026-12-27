@@ -1,6 +1,7 @@
 import { Navigate, useParams } from "react-router-dom";
 import MiseEnPage from "../../Commun/MiseEnPage";
 import { destinations } from "../../../data/destinations";
+import { infosDestination } from "../../../data/pages";
 import Presentation from "./Presentation";
 import Histoire from "./Histoire";
 import LieuxAVoir from "./LieuxAVoir";
@@ -15,7 +16,7 @@ function PageDestination() {
     if (!destination) return <Navigate to="/#destinations" replace />;
 
     return (
-        <MiseEnPage titre={destination.nom}>
+        <MiseEnPage page={infosDestination(destination)}>
             <Presentation destination={destination} />
             <Histoire destination={destination} />
             <LieuxAVoir destination={destination} />

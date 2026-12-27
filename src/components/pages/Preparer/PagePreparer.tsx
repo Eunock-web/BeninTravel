@@ -1,4 +1,5 @@
 import MiseEnPage from "../../Commun/MiseEnPage";
+import { pages } from "../../../data/pages";
 import Sommaire from "./Sommaire";
 import Visa from "./Visa";
 import Sante from "./Sante";
@@ -9,7 +10,7 @@ import Saisons from "./Saisons";
 
 function PagePreparer() {
     return (
-        <MiseEnPage titre="Préparer son voyage">
+        <MiseEnPage page={pages.preparer}>
             <div className="conteneur pt-12 pb-24">
                 <div className="mb-16 flex flex-col gap-4">
                     <h1 className="max-w-[16ch]">Préparer son voyage</h1>

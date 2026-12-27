@@ -1,21 +1,19 @@
-import { useEffect } from "react";
 import type { ReactNode } from "react";
 import Entete from "./Entete";
 import PiedDePage from "./PiedDePage";
+import type { InfosPage } from "../../data/pages";
+import { useInfosPage } from "../../hooks/useInfosPage";
 
 type MiseEnPageProps = {
-    /** Titre de l'onglet, complété par le nom du site. */
-    titre?: string;
+    page: InfosPage;
     /** Barre collée en bas de l'écran sur mobile. */
     barre?: ReactNode;
     children: ReactNode;
 };
 
 /** Structure commune aux pages : en-tête, contenu, pied de page. */
-function MiseEnPage({ titre, barre, children }: MiseEnPageProps) {
-    useEffect(() => {
-        document.title = titre ? `${titre} | BeninTravel` : "BeninTravel";
-    }, [titre]);
+function MiseEnPage({ page, barre, children }: MiseEnPageProps) {
+    useInfosPage(page);
 
     return (
         <div className="site">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import MiseEnPage from "../../Commun/MiseEnPage";
+import { infosSejour } from "../../../data/pages";
 import { trouverSejourDetaille } from "../../../data/sejours";
 import type { SejourDetaille } from "../../../data/sejours";
 import { lireChoix, lienReservation } from "../../../utils/reservation";
@@ -23,7 +24,7 @@ function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
 
     return (
         <MiseEnPage
-            titre={sejour.titre}
+            page={infosSejour(sejour)}
             barre={<BarreReservation {...choix} prix={sejour.prix} lienReservation={lien} />}
         >
             <div className="conteneur pt-4">
