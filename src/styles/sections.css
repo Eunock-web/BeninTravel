@@ -1,0 +1,84 @@
+/* Lien « Aller au contenu », visible au clavier */
+.evitement {
+    position: absolute;
+    left: 16px;
+    top: -80px;
+    z-index: 9;
+    padding: 12px 16px;
+    background: #fff;
+}
+.evitement:focus { top: 16px; }
+
+/* Structure des sections */
+.conteneur {
+    box-sizing: content-box;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+.section { padding: 96px 0; }
+.section-suite { padding-top: 0; }
+.section-douce { background: var(--color-fond-doux); }
+.section-entete {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+/* Textes */
+.chapo { color: var(--color-encre-douce); }
+.legende {
+    color: var(--color-encre-douce);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.ligne-icone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Information manquante, à remplacer par le vrai contenu */
+.a-fournir {
+    display: inline-block;
+    padding: 0 8px;
+    border: 1px dashed var(--color-contour);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--color-encre-douce);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+/* Photo, ou emplacement réservé tant que la photo n'est pas fournie */
+.photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px;
+    background: var(--color-lagune-claire);
+    color: var(--color-encre-douce);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    transition: transform 250ms;
+}
+img.photo {
+    padding: 0;
+    object-fit: cover;
+}
+
+@media (max-width: 767px) {
+    .conteneur { padding: 0 20px; }
+    .section { padding: 56px 0; }
+    .section-suite { padding-top: 0; }
+    .section-entete {
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+}
