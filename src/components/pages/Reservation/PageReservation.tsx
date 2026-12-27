@@ -1,25 +1,45 @@
+import { useState } from "react";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import MiseEnPage from "../../Commun/MiseEnPage";
 import { trouverSejourDetaille } from "../../../data/sejours";
 import type { SejourDetaille } from "../../../data/sejours";
-import { lireChoix } from "../../../utils/reservation";
-import type { ChoixReservation } from "../../../utils/reservation";
+import { lienFiche, lireChoix } from "../../../utils/reservation";
+import type { ChoixReservation, Coordonnees } from "../../../utils/reservation";
 import Etapes from "./Etapes";
 import type { Etape } from "./Etapes";
 import Recapitulatif from "./Recapitulatif";
+import Voyageurs from "./Voyageurs";
 
 function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixReservation }) {
-    const etape: Etape = 1;
+    const [etape, setEtape] = useState<Etape>(1);
+    const [coordonnees, setCoordonnees] = useState<Coordonnees>({
+        noms: Array(choix.voyageurs).fill(""),
+        email: "",
+        telephone: "",
+    });
+
+    const aller = (prochaine: Etape) => {
+        setEtape(prochaine);
+        window.scrollTo(0, 0);
+    };
 
     return (
-        <MiseEnPage titre="Réserver votre séjour">
+        <MiseEnPage titre={etape === 3 ? "Séjour réservé" : "Réserver votre séjour"}>
             <div className="conteneur pt-10 pb-24">
                 <div className="mb-12 flex flex-col gap-6">
-                    <h1>Réserver votre séjour</h1>
+                    {etape < 3 && <h1>Réserver votre séjour</h1>}
                     <Etapes actuelle={etape} />
                 </div>
                 <div className="reservation">
-                    <Recapitulatif sejour={sejour} choix={choix} modifiable />
+                    {etape === 1 && (
+                        <Voyageurs
+                            coordonnees={coordonnees}
+                            lienSejour={lienFiche(sejour.id, choix)}
+                            onModifier={setCoordonnees}
+                            onContinuer={() => aller(2)}
+                        />
+                    )}
+                    <Recapitulatif sejour={sejour} choix={choix} modifiable={etape < 3} />
                 </div>
             </div>
         </MiseEnPage>

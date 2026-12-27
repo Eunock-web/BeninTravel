@@ -2,6 +2,13 @@ import type { SejourDetaille } from "../data/sejours";
 
 export type ChoixReservation = { depart: string; voyageurs: number };
 
+export type Coordonnees = {
+    /** Un nom par voyageur. */
+    noms: string[];
+    email: string;
+    telephone: string;
+};
+
 const VOYAGEURS_PAR_DEFAUT = 2;
 
 /** Lit la date et le nombre de voyageurs dans l'adresse, en écartant les valeurs impossibles. */
