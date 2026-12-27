@@ -48,3 +48,52 @@
     accent-color: var(--color-lagune);
     cursor: pointer;
 }
+
+/* Message sur plusieurs lignes */
+.champ textarea {
+    display: block;
+    width: 100%;
+    min-height: 144px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-contour);
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+/* Champ à corriger */
+.champ [aria-invalid="true"] { border: 2px solid var(--color-erreur); }
+.champ-erreur {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-erreur);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Disposition d'un formulaire */
+.formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.formulaire h2 { font-size: 28px; }
+.champs-duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+@media (max-width: 767px) {
+    .champs-duo { grid-template-columns: minmax(0, 1fr); }
+    .actions .btn { width: 100%; }
+}
