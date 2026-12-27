@@ -2,6 +2,7 @@ import { Navigate, useParams } from "react-router-dom";
 import MiseEnPage from "../../Commun/MiseEnPage";
 import { destinations } from "../../../data/destinations";
 import Presentation from "./Presentation";
+import Histoire from "./Histoire";
 
 function PageDestination() {
     const { id } = useParams();
@@ -12,6 +13,7 @@ function PageDestination() {
     return (
         <MiseEnPage titre={destination.nom}>
             <Presentation destination={destination} />
+            <Histoire destination={destination} />
         </MiseEnPage>
     );
 }
