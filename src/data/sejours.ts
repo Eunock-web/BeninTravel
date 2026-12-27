@@ -1,4 +1,6 @@
 import type { EnvieId } from "./envies";
+import { ficheKoutammakou } from "./fiches";
+import type { Fiche } from "./fiches";
 import type { RegionId } from "./regions";
 
 /** Un champ facultatif absent s'affiche « À fournir » sur le site. */
@@ -16,7 +18,11 @@ export type Sejour = {
     /** Dates de départ, au format AAAA-MM-JJ. */
     departs?: string[];
     voyageursMax?: number;
+    fiche?: Fiche;
 };
+
+/** Séjour dont toutes les informations sont connues : il a sa page et peut être réservé. */
+export type SejourDetaille = Required<Sejour>;
 
 export const sejours: Sejour[] = [
     {
@@ -31,6 +37,7 @@ export const sejours: Sejour[] = [
         note: { valeur: 4.9, avis: 55 },
         departs: ["2027-03-15"],
         voyageursMax: 4,
+        fiche: ficheKoutammakou,
     },
     {
         id: "ouidah",
@@ -76,3 +83,10 @@ export const sejours: Sejour[] = [
 
 export const trouverSejours = (ids: string[]) =>
     ids.flatMap((id) => sejours.find((sejour) => sejour.id === id) ?? []);
+
+export const estDetaille = (sejour: Sejour): sejour is SejourDetaille => {
+    const { prix, jours, note, departs, voyageursMax, fiche } = sejour;
+    return [prix, jours, note, departs?.[0], voyageursMax, fiche].every((valeur) => valeur !== undefined);
+};
+
+export const trouverSejourDetaille = (id?: string) => sejours.filter(estDetaille).find((sejour) => sejour.id === id);

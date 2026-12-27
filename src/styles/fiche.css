@@ -1,0 +1,49 @@
+/* --- Présentation --- */
+.fiche-infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+}
+.fiche-infos svg { color: var(--color-lagune); }
+
+.galerie {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    height: 560px;
+}
+.galerie .photo {
+    height: 100%;
+    border-radius: 12px;
+}
+.galerie > :first-child { grid-row: span 2; }
+.galerie .btn {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+}
+
+@media (max-width: 767px) {
+    .galerie {
+        grid-template-rows: auto auto;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        height: auto;
+    }
+    .galerie .photo {
+        height: auto;
+        min-height: 120px;
+        padding: 8px;
+    }
+    .galerie > :first-child {
+        grid-row: auto;
+        grid-column: 1 / -1;
+        aspect-ratio: 3 / 2;
+    }
+    .galerie .btn {
+        position: static;
+        grid-column: 1 / -1;
+    }
+}
