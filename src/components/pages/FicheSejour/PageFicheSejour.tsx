@@ -12,6 +12,7 @@ import Programme from "./Programme";
 import Compris from "./Compris";
 import Localisation from "./Localisation";
 import InfosPratiques from "./InfosPratiques";
+import Annulation from "./Annulation";
 
 function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
     const [parametres] = useSearchParams();
@@ -42,6 +43,7 @@ function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
                         <Compris fiche={fiche} />
                         <Localisation sejour={sejour} />
                         <InfosPratiques fiche={fiche} />
+                        <Annulation fiche={fiche} />
                     </div>
                 </div>
             </div>
