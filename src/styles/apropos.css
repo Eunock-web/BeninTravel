@@ -1,0 +1,13 @@
+/* Portraits de l'équipe */
+.equipe {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+@media (max-width: 767px) {
+    .equipe {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+}

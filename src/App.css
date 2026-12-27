@@ -14,3 +14,4 @@
 @import "./styles/sejours.css" layer(components);
 @import "./styles/fiche.css" layer(components);
 @import "./styles/preparer.css" layer(components);
+@import "./styles/apropos.css" layer(components);
