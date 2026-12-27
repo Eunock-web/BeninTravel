@@ -173,3 +173,21 @@
 @media (max-width: 767px) {
     .compris { grid-template-columns: 1fr; }
 }
+
+/* --- Questions --- */
+.questions { border-top: 1px solid var(--color-bordure); }
+.questions details { border-bottom: 1px solid var(--color-bordure); }
+.questions summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary svg { transition: transform 200ms; }
+.questions details[open] summary svg { transform: rotate(180deg); }
+.questions details p { padding-bottom: 20px; }
