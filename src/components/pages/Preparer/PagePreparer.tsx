@@ -2,6 +2,7 @@ import MiseEnPage from "../../Commun/MiseEnPage";
 import Sommaire from "./Sommaire";
 import Visa from "./Visa";
 import Sante from "./Sante";
+import Securite from "./Securite";
 
 function PagePreparer() {
     return (
@@ -18,6 +19,7 @@ function PagePreparer() {
                     <div>
                         <Visa />
                         <Sante />
+                        <Securite />
                     </div>
                 </div>
             </div>
