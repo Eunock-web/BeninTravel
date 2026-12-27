@@ -1,0 +1,22 @@
+import MiseEnPage from "../../Commun/MiseEnPage";
+import Sommaire from "./Sommaire";
+
+function PagePreparer() {
+    return (
+        <MiseEnPage titre="Préparer son voyage">
+            <div className="conteneur pt-12 pb-24">
+                <div className="mb-16 flex flex-col gap-4">
+                    <h1 className="max-w-[16ch]">Préparer son voyage</h1>
+                    <p className="chapo">
+                        L’essentiel à régler avant le départ. Chaque rubrique porte sa date de mise à jour et sa source.
+                    </p>
+                </div>
+                <div className="guide">
+                    <Sommaire />
+                </div>
+            </div>
+        </MiseEnPage>
+    );
+}
+
+export default PagePreparer;
