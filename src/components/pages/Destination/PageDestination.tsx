@@ -4,6 +4,7 @@ import { destinations } from "../../../data/destinations";
 import Presentation from "./Presentation";
 import Histoire from "./Histoire";
 import LieuxAVoir from "./LieuxAVoir";
+import Respect from "./Respect";
 
 function PageDestination() {
     const { id } = useParams();
@@ -16,6 +17,7 @@ function PageDestination() {
             <Presentation destination={destination} />
             <Histoire destination={destination} />
             <LieuxAVoir destination={destination} />
+            <Respect destination={destination} />
         </MiseEnPage>
     );
 }
