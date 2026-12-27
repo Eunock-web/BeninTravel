@@ -39,3 +39,41 @@
 @media (max-width: 767px) {
     .sommaire ul { column-gap: 16px; }
 }
+
+/* --- Rubrique --- */
+.rubrique {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 72px;
+}
+.rubrique:last-child { padding-bottom: 0; }
+.rubrique-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    color: var(--color-encre-douce);
+    font-size: 14px;
+    line-height: 1.7;
+}
+.points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+}
+.points > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-bordure);
+    font-size: 16px;
+    line-height: 1.4;
+}
+.points .a-fournir { flex: none; }
+
+@media (max-width: 767px) {
+    .rubrique { padding-bottom: 56px; }
+    .points { grid-template-columns: minmax(0, 1fr); }
+}
