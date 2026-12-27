@@ -7,4 +7,5 @@
 @import "./styles/pied.css" layer(components);
 @import "./styles/cartes.css" layer(components);
 @import "./styles/puces.css" layer(components);
+@import "./styles/saisons.css" layer(components);
 @import "./styles/accueil.css" layer(components);
