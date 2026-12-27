@@ -6,6 +6,7 @@ import Histoire from "./Histoire";
 import LieuxAVoir from "./LieuxAVoir";
 import Respect from "./Respect";
 import SejoursLies from "./SejoursLies";
+import DestinationsProches from "./DestinationsProches";
 
 function PageDestination() {
     const { id } = useParams();
@@ -20,6 +21,7 @@ function PageDestination() {
             <LieuxAVoir destination={destination} />
             <Respect destination={destination} />
             <SejoursLies destination={destination} />
+            <DestinationsProches destination={destination} />
         </MiseEnPage>
     );
 }
