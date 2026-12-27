@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import MiseEnPage from "../../Commun/MiseEnPage";
 import { trouverSejourDetaille } from "../../../data/sejours";
@@ -9,6 +9,7 @@ import Etapes from "./Etapes";
 import type { Etape } from "./Etapes";
 import Recapitulatif from "./Recapitulatif";
 import Voyageurs from "./Voyageurs";
+import Paiement from "./Paiement";
 
 function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixReservation }) {
     const [etape, setEtape] = useState<Etape>(1);
@@ -18,10 +19,11 @@ function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixRe
         telephone: "",
     });
 
-    const aller = (prochaine: Etape) => {
+    const aller = useCallback((prochaine: Etape) => {
         setEtape(prochaine);
         window.scrollTo(0, 0);
-    };
+    }, []);
+    const confirmer = useCallback(() => aller(3), [aller]);
 
     return (
         <MiseEnPage titre={etape === 3 ? "Séjour réservé" : "Réserver votre séjour"}>
@@ -37,6 +39,14 @@ function Reservation({ sejour, choix }: { sejour: SejourDetaille; choix: ChoixRe
                             lienSejour={lienFiche(sejour.id, choix)}
                             onModifier={setCoordonnees}
                             onContinuer={() => aller(2)}
+                        />
+                    )}
+                    {etape === 2 && (
+                        <Paiement
+                            sejour={sejour}
+                            coordonnees={coordonnees}
+                            onRevenir={() => aller(1)}
+                            onPaye={confirmer}
                         />
                     )}
                     <Recapitulatif sejour={sejour} choix={choix} modifiable={etape < 3} />

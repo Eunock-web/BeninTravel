@@ -65,3 +65,38 @@
 @media (max-width: 1180px) {
     .reservation { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* --- Moyens de paiement --- */
+.moyens-paiement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.moyens-paiement button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 0 20px;
+    border: 1px solid var(--color-contour);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+.moyens-paiement button svg:not(:first-child) { margin-left: auto; }
+.moyens-paiement button:hover { border-color: var(--color-lagune); }
+.moyens-paiement button[aria-pressed="true"] {
+    border-color: var(--color-lagune);
+    background: var(--color-lagune-claire);
+    color: var(--color-lagune);
+}
+
+@media (max-width: 767px) {
+    .moyens-paiement {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+}
