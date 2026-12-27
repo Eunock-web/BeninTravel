@@ -74,3 +74,60 @@
 @media (max-width: 767px) {
     .fiche-bloc { padding-top: 48px; }
 }
+
+/* --- Réserver --- */
+.fiche > aside {
+    position: sticky;
+    top: 24px;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: start;
+    margin-top: 56px;
+}
+.compteur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding: 0 1px;
+    border: 1px solid var(--color-contour);
+    border-radius: 8px;
+}
+.compteur button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 44px;
+    border-radius: 7px;
+    color: var(--color-lagune);
+    cursor: pointer;
+}
+.compteur button:hover { background: var(--color-lagune-claire); }
+.compteur button:disabled {
+    background: none;
+    color: var(--color-contour);
+    cursor: not-allowed;
+}
+.barre-reservation { display: none; }
+
+@media (max-width: 1180px) {
+    .fiche > aside {
+        position: static;
+        grid-row: auto;
+        grid-column: 1;
+        margin-top: 40px;
+    }
+    .barre-reservation {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 20px;
+        border-top: 1px solid var(--color-bordure);
+        background: #fff;
+    }
+}

@@ -114,3 +114,52 @@
 @media (max-width: 767px) {
     .encadre { padding: 32px 20px; }
 }
+
+/* --- Encart de réservation --- */
+.encart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    border: 1px solid var(--color-bordure);
+    border-radius: 12px;
+    background: #fff;
+}
+.montants {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+}
+.montants > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+.montants dd { white-space: nowrap; }
+.montants .montants-total {
+    align-items: baseline;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-bordure);
+    font-weight: 600;
+}
+.montants-total dd {
+    font-family: var(--font-titre);
+    font-size: 22px;
+}
+.avis-securite {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.avis-securite svg {
+    margin-top: 2px;
+    color: var(--color-laterite);
+}
+
+@media (max-width: 767px) {
+    .encart { padding: 20px; }
+}

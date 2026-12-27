@@ -1,21 +1,38 @@
-import { Navigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import MiseEnPage from "../../Commun/MiseEnPage";
 import { trouverSejourDetaille } from "../../../data/sejours";
 import type { SejourDetaille } from "../../../data/sejours";
+import { lireChoix, lienReservation } from "../../../utils/reservation";
 import Presentation from "./Presentation";
 import Resume from "./Resume";
+import Reserver from "./Reserver";
+import BarreReservation from "./BarreReservation";
 
 function FicheSejour({ sejour }: { sejour: SejourDetaille }) {
+    const [parametres] = useSearchParams();
+    const [choix, setChoix] = useState(() => lireChoix(parametres, sejour));
+    const lien = lienReservation(sejour.id, choix);
     const { fiche } = sejour;
 
     return (
-        <MiseEnPage titre={sejour.titre}>
+        <MiseEnPage
+            titre={sejour.titre}
+            barre={<BarreReservation {...choix} prix={sejour.prix} lienReservation={lien} />}
+        >
             <div className="conteneur pt-4">
                 <Presentation sejour={sejour} />
                 <div className="fiche">
                     <div>
                         <Resume fiche={fiche} />
                     </div>
+                    <Reserver
+                        sejour={sejour}
+                        {...choix}
+                        lienReservation={lien}
+                        onDepart={(depart) => setChoix({ ...choix, depart })}
+                        onVoyageurs={(voyageurs) => setChoix({ ...choix, voyageurs })}
+                    />
                 </div>
             </div>
         </MiseEnPage>
