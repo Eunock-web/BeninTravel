@@ -1,0 +1,17 @@
+/* Couleurs et polices de la maquette, utilisables en CSS (var(--color-lagune))
+   et en classes Tailwind (bg-lagune, text-encre-douce, font-titre…). */
+@theme {
+    --color-fond-doux: #f2f7f5;
+    --color-lagune-claire: #ddede8;
+    --color-lagune: #0b5d51;
+    --color-laterite: #b8432b;
+    --color-mais: #f4b73b;
+    --color-encre: #16302b;
+    --color-encre-douce: #52655f;
+    --color-bordure: #d5e0dc;
+    --color-contour: #7f9089;
+    --color-erreur: #b42318;
+
+    --font-titre: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --font-texte: Figtree, "Segoe UI", Arial, sans-serif;
+}

@@ -1,1 +1,5 @@
-@import "tailwindcss";  
+@import "tailwindcss";
+@import "./styles/theme.css";
+@import "./styles/base.css" layer(base);
+@import "./styles/sections.css" layer(components);
+@import "./styles/boutons.css" layer(components);

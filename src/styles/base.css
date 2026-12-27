@@ -1,0 +1,68 @@
+/* Styles des balises, limités aux pages de la maquette (.site). */
+.site {
+    position: relative;
+    overflow-x: clip;
+    background: #fff;
+    color: var(--color-encre);
+    font-family: var(--font-texte);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+:where(.site) :is(h1, h2, h3) {
+    font-family: var(--font-titre);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+:where(.site) h1 { font-size: 56px; }
+:where(.site) h2 { font-size: 36px; }
+:where(.site) h3 { font-size: 22px; font-weight: 600; line-height: 1.25; }
+
+:where(.site) :is(p, li, dd) {
+    max-width: 70ch;
+    text-wrap: pretty;
+}
+
+:where(.site) a {
+    color: var(--color-lagune);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+:where(.site) a:hover { color: var(--color-encre); }
+
+:where(.site) :focus-visible {
+    outline: 3px solid var(--color-lagune);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Icônes Lucide */
+:where(.site) .lucide {
+    flex: none;
+    stroke-width: 1.75;
+}
+
+:where(.site) :is(input, textarea)::placeholder {
+    color: var(--color-encre-douce);
+    opacity: 1;
+}
+
+@media (max-width: 1180px) {
+    :where(.site) h1 { font-size: 44px; }
+}
+
+@media (max-width: 767px) {
+    .site { font-size: 16px; }
+    :where(.site) h1 { font-size: 36px; }
+    :where(.site) h2 { font-size: 28px; }
+    :where(.site) h3 { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
