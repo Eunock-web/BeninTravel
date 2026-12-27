@@ -1,16 +1,15 @@
 import './App.css'
 import { useRoutes } from 'react-router-dom'
 import AppRoutes from './routes'
+import GestionDefilement from './components/Commun/GestionDefilement'
+
 function App() {
   const elements = useRoutes(AppRoutes);
 
   return (
     <>
-      <div className=''>
-          <main>
-            { elements }
-          </main>
-      </div>
+      <GestionDefilement />
+      {elements}
     </>
   )
 }
