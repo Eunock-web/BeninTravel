@@ -14,3 +14,5 @@ export const calculerMontants = (prixParPersonne: number, voyageurs: number) => 
     const frais = sousTotal * TAUX_FRAIS;
     return { sousTotal, frais, total: sousTotal + frais };
 };
+
+export const texteVoyageurs = (nombre: number) => `${nombre}\u00a0${nombre > 1 ? "voyageurs" : "voyageur"}`;
