@@ -7,8 +7,6 @@ import PageFicheSejour from "./components/pages/FicheSejour/PageFicheSejour";
 import PagePreparer from "./components/pages/Preparer/PagePreparer";
 import PageAPropos from "./components/pages/APropos/PageAPropos";
 import PageReservation from "./components/pages/Reservation/PageReservation";
-import Shop from "./components/pages/Shop/Shop";
-import ConfirmCommande from "./components/pages/ConfirmCommande";
 
 const AppRoutes : RouteObject[] =[
 
@@ -45,16 +43,6 @@ const AppRoutes : RouteObject[] =[
     {
         path : '/a-propos',
         element : <PageAPropos />
-    },
-
-    {
-        path : '/shop',
-        element : <Shop />
-    },
-
-    {
-        path : "/confirm",
-        element : <ConfirmCommande />
     },
 
     {
