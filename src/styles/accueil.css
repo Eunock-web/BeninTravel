@@ -239,3 +239,42 @@
     .frise { display: none; }
     .frise-mobile { display: block; }
 }
+
+/* --- Préparer son voyage --- */
+.preparer {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 24px 96px;
+}
+.preparer > .photo {
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+}
+.rubrique-lien {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-bordure);
+    color: var(--color-encre);
+    line-height: 1.4;
+    text-decoration: none;
+}
+.rubrique-lien > svg:first-child { color: var(--color-lagune); }
+.rubrique-lien b {
+    display: block;
+    font-weight: 600;
+}
+.rubrique-lien:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1180px) {
+    .preparer { gap: 24px 48px; }
+}
+
+@media (max-width: 767px) {
+    .preparer { grid-template-columns: minmax(0, 1fr); }
+    .preparer > .photo { display: none; }
+}
