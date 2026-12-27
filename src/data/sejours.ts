@@ -13,6 +13,9 @@ export type Sejour = {
     prix?: number;
     jours?: number;
     note?: { valeur: number; avis: number };
+    /** Dates de départ, au format AAAA-MM-JJ. */
+    departs?: string[];
+    voyageursMax?: number;
 };
 
 export const sejours: Sejour[] = [
@@ -26,6 +29,8 @@ export const sejours: Sejour[] = [
         prix: 280000,
         jours: 3,
         note: { valeur: 4.9, avis: 55 },
+        departs: ["2027-03-15"],
+        voyageursMax: 4,
     },
     {
         id: "ouidah",
@@ -58,6 +63,14 @@ export const sejours: Sejour[] = [
         regions: ["sud"],
         envies: ["detente", "cuisine"],
         photo: "plage de Grand-Popo, matin",
+    },
+    {
+        id: "ganvie",
+        titre: "Séjour à Ganvié",
+        lieux: "Ganvié",
+        regions: ["sud"],
+        envies: ["nature"],
+        photo: "pirogues à Ganvié, matin",
     },
 ];
 

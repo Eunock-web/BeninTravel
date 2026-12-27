@@ -8,5 +8,7 @@
 @import "./styles/blocs.css" layer(components);
 @import "./styles/cartes.css" layer(components);
 @import "./styles/puces.css" layer(components);
+@import "./styles/champs.css" layer(components);
 @import "./styles/saisons.css" layer(components);
 @import "./styles/accueil.css" layer(components);
+@import "./styles/sejours.css" layer(components);
