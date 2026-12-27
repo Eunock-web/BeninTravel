@@ -4,3 +4,4 @@
 @import "./styles/sections.css" layer(components);
 @import "./styles/boutons.css" layer(components);
 @import "./styles/entete.css" layer(components);
+@import "./styles/pied.css" layer(components);
