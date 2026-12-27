@@ -1,0 +1,67 @@
+/* --- Étapes --- */
+.etapes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+}
+.etapes li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+    color: var(--color-encre-douce);
+    font-size: 16px;
+}
+.numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 600;
+}
+.etapes .numero {
+    border: 1.5px solid var(--color-contour);
+    background: #fff;
+}
+.etapes .etape-active {
+    color: var(--color-encre);
+    font-weight: 600;
+}
+.etape-active .numero {
+    border-color: var(--color-lagune);
+    background: var(--color-lagune);
+    color: #fff;
+}
+.etape-faite .numero {
+    border-color: var(--color-lagune);
+    background: var(--color-lagune-claire);
+    color: var(--color-lagune);
+}
+
+@media (max-width: 767px) {
+    .etapes { gap: 8px 16px; }
+    /* Seul le nom de l'étape en cours s'affiche, les autres restent lus par les lecteurs d'écran. */
+    .etapes li:not([aria-current]) .etape-nom {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+/* --- Récapitulatif --- */
+.reservation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 392px;
+    align-items: start;
+    gap: 40px 88px;
+}
+
+@media (max-width: 1180px) {
+    .reservation { grid-template-columns: minmax(0, 1fr); }
+}
