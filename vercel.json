@@ -1,4 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/about", "destination": "/a-propos", "permanent": true },
+    { "source": "/shop", "destination": "/sejours", "permanent": true },
+    { "source": "/deals/:path*", "destination": "/sejours", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/reservation/:id", "destination": "/reservation/index.html" }]
 }

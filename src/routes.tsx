@@ -1,4 +1,3 @@
-import { Navigate } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 import Accueil from "./components/pages/Accueil/Accueil";
 import PageDestination from "./components/pages/Destination/PageDestination";
@@ -7,6 +6,7 @@ import PageFicheSejour from "./components/pages/FicheSejour/PageFicheSejour";
 import PagePreparer from "./components/pages/Preparer/PagePreparer";
 import PageAPropos from "./components/pages/APropos/PageAPropos";
 import PageReservation from "./components/pages/Reservation/PageReservation";
+import PageIntrouvable from "./components/pages/Introuvable/PageIntrouvable";
 
 const AppRoutes : RouteObject[] =[
 
@@ -47,7 +47,7 @@ const AppRoutes : RouteObject[] =[
 
     {
         path : "*",
-        element : <Navigate to="/" replace />
+        element : <PageIntrouvable />
     },
 
 ] 
