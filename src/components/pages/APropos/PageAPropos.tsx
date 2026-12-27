@@ -2,6 +2,7 @@ import MiseEnPage from "../../Commun/MiseEnPage";
 import Intro from "./Intro";
 import ChoixGuides from "./ChoixGuides";
 import Equipe from "./Equipe";
+import Contact from "./Contact";
 
 function PageAPropos() {
     return (
@@ -9,6 +10,7 @@ function PageAPropos() {
             <Intro />
             <ChoixGuides />
             <Equipe />
+            <Contact />
         </MiseEnPage>
     );
 }
