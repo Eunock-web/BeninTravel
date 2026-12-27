@@ -50,3 +50,34 @@
     }
     .hero-decoupe .btn { width: 100%; }
 }
+
+/* --- Destinations --- */
+.destinations {
+    display: grid;
+    grid-template-columns: 641fr 255fr 255fr;
+    gap: 24px;
+}
+.carte-vedette { grid-row: span 2; }
+.carte-vedette .carte-corps {
+    gap: 12px;
+    padding: 28px;
+}
+.carte-vedette .carte-corps p { font-size: 17px; }
+
+@media (max-width: 1180px) {
+    .destinations { grid-template-columns: 1fr 1fr; }
+    .carte-vedette {
+        grid-row: auto;
+        grid-column: 1 / -1;
+    }
+    .carte-vedette .photo { aspect-ratio: 3 / 2; }
+}
+
+@media (max-width: 767px) {
+    .destinations {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .carte-vedette .photo { aspect-ratio: 4 / 5; }
+    .carte-vedette .carte-corps { padding: 20px; }
+}

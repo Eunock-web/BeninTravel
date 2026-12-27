@@ -5,4 +5,5 @@
 @import "./styles/boutons.css" layer(components);
 @import "./styles/entete.css" layer(components);
 @import "./styles/pied.css" layer(components);
+@import "./styles/cartes.css" layer(components);
 @import "./styles/accueil.css" layer(components);
