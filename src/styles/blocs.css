@@ -50,3 +50,24 @@
 @media (max-width: 767px) {
     .deux-colonnes { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* --- Photo et texte côte à côte --- */
+.duo {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 24px 72px;
+}
+.duo + .duo { margin-top: 72px; }
+.duo-inverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.duo-inverse > :first-child { order: 2; }
+
+@media (max-width: 1180px) {
+    .duo { column-gap: 40px; }
+}
+
+@media (max-width: 767px) {
+    .duo { grid-template-columns: minmax(0, 1fr); }
+    .duo-inverse > :first-child { order: 0; }
+    .duo + .duo { margin-top: 48px; }
+}

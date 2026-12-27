@@ -3,6 +3,7 @@ import MiseEnPage from "../../Commun/MiseEnPage";
 import { destinations } from "../../../data/destinations";
 import Presentation from "./Presentation";
 import Histoire from "./Histoire";
+import LieuxAVoir from "./LieuxAVoir";
 
 function PageDestination() {
     const { id } = useParams();
@@ -14,6 +15,7 @@ function PageDestination() {
         <MiseEnPage titre={destination.nom}>
             <Presentation destination={destination} />
             <Histoire destination={destination} />
+            <LieuxAVoir destination={destination} />
         </MiseEnPage>
     );
 }
